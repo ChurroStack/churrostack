@@ -7,6 +7,7 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         build-essential \
         ca-certificates \
@@ -23,6 +24,9 @@ RUN apt-get update \
         python3.12-venv \
     && rm -rf /var/lib/apt/lists/* \
     && update-ca-certificates
+
+# Python packages preinstalled by the base image that have security fixes
+RUN python -m pip install --no-cache-dir --break-system-packages --upgrade pip pillow urllib3 dnspython wheel certifi fsspec uv
 
 WORKDIR /app
 

@@ -10,6 +10,6 @@
     "graph": "nx graph"
   },
   "devDependencies": {
-    "nx": "22.7.2"
+    "nx": "22.7.12"
   }
 }

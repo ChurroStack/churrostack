@@ -7,3 +7,15 @@ allowBuilds:
   nx: true
   sharp: true
   unrs-resolver: true
+# Security floors for transitive dependencies that their parents still pin
+# below the patched version. Drop each one once the parent catches up.
+overrides:
+  axios@1: ^1.22.0
+  brace-expansion@5: ^5.0.12
+  dompurify@3: ^3.5.0
+  follow-redirects@1: ^1.16.2
+  form-data@4: ^4.0.6
+  semver@7: ^7.8.6
+  smol-toml@1: ^1.8.1
+  tmp: ^0.2.6
+  yaml@2: ^2.8.3

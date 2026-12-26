@@ -7,6 +7,7 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
         build-essential \
@@ -55,10 +56,12 @@ RUN apt-get update -y && apt-get install -y --no-install-recommends \
     python-is-python3 \
     firefox-esr 
 
-RUN python -m venv /opt/venv
+# Both the system pip and the venv pip vendor libraries that scanners flag
+RUN python -m pip install --upgrade pip && python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
-RUN python -m pip install altair pandas streamlit==1.56.0 numpy fastapi uvicorn pydantic python-dotenv requests
+RUN python -m pip install --upgrade pip
+RUN python -m pip install altair pandas streamlit==1.69.0 numpy fastapi uvicorn pydantic python-dotenv requests
 
 # Google Chrome
 RUN wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | \

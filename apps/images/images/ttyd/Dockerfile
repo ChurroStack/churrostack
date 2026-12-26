@@ -1,10 +1,11 @@
-FROM alpine
+FROM alpine:3.24
 
 ARG TARGETARCH=ttyd.x86_64
 ARG USER_UID=999
 ARG USER_GID=$USER_UID
 
-RUN apk add --no-cache bash tini
+RUN apk upgrade --no-cache \
+    && apk add --no-cache bash tini
 
 COPY ./${TARGETARCH} /usr/bin/ttyd
 

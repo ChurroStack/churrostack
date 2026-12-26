@@ -7,6 +7,7 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV XDG_DATA_HOME=/app/home/.local
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
         build-essential \
@@ -49,6 +50,7 @@ RUN groupadd -r -g $USER_UID appuser \
 
 RUN usermod -a -G dialout appuser
 
+RUN python -m pip install --upgrade pip
 RUN python -m pip install altair pandas streamlit numpy fastapi uvicorn pydantic python-dotenv requests
 
 RUN curl -fsSL https://code-server.dev/install.sh | sh

@@ -1,4 +1,4 @@
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 
 # Set working directory
 WORKDIR /app
@@ -23,6 +23,9 @@ RUN npm run build
 FROM nginxinc/nginx-unprivileged:alpine AS production
 
 USER root
+
+# The base image can lag behind Alpine security fixes
+RUN apk upgrade --no-cache
 
 # Remove default nginx static files
 RUN rm -rf /usr/share/nginx/html/*

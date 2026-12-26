@@ -12,6 +12,7 @@ RUN groupadd -r -g $USER_UID appuser \
 
 # Install minimal dependencies, download and install gotty
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
