@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.1](https://github.com/ChurroStack/churrostack/compare/v1.13.0...v1.13.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** address critical security issues in dependencies and images ([#71](https://github.com/ChurroStack/churrostack/issues/71)) ([e442347](https://github.com/ChurroStack/churrostack/commit/e44234788f3455a9e808c7cda0d0ff720bf9df88))
+
 ## [1.13.0](https://github.com/ChurroStack/churrostack/compare/v1.12.1...v1.13.0) (2026-11-26)
 
 
