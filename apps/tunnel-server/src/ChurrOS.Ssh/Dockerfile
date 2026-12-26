@@ -1,6 +1,7 @@
-FROM alpine:3.19
+FROM alpine:3.24
 
-RUN apk add --no-cache \
+RUN apk upgrade --no-cache \
+    && apk add --no-cache \
     postgresql-client \
     openssh \
     tini \
@@ -30,4 +31,6 @@ RUN setcap \
 EXPOSE 8443
 
 ENTRYPOINT ["/sbin/tini", "--", "/entrypoint.sh"]
-CMD ["/usr/sbin/sshd", "-D", "-e"]
+# PerSourcePenalties is repeated here (see sshd_config) because a persisted
+# /etc/ssh keeps its old sshd_config, where OpenSSH 9.8+ would turn it on
+CMD ["/usr/sbin/sshd", "-D", "-e", "-o", "PerSourcePenalties=no"]

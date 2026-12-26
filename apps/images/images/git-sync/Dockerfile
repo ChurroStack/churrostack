@@ -1,11 +1,12 @@
-FROM alpine:3.19
+FROM alpine:3.24
 
 ARG USER_UID=999
 ARG USER_GID=$USER_UID
 
 WORKDIR /app
 
-RUN apk add --no-cache \
+RUN apk upgrade --no-cache \
+    && apk add --no-cache \
   git \
   openssh \
   ca-certificates \

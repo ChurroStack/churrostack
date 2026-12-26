@@ -7,6 +7,7 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
         build-essential \
@@ -32,10 +33,12 @@ RUN groupadd -r -g $USER_UID appuser \
 RUN usermod -a -G dialout appuser
 
 
-RUN python -m venv /opt/venv
+# Both the system pip and the venv pip vendor libraries that scanners flag
+RUN python -m pip install --upgrade pip && python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
-RUN python -m pip install altair pandas streamlit==1.56.0 numpy fastapi uvicorn pydantic python-dotenv requests
+RUN python -m pip install --upgrade pip
+RUN python -m pip install altair pandas streamlit==1.69.0 numpy fastapi uvicorn pydantic python-dotenv requests
 
 COPY --chown=$USER_UID:$USER_GID ./ttyd.${TARGETARCH} /usr/bin/ttyd
 RUN chmod +x /usr/bin/ttyd

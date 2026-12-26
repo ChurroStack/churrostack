@@ -11,6 +11,9 @@ StrictModes yes
 MaxAuthTries 3
 MaxSessions 2
 LoginGraceTime 20
+# On by default since OpenSSH 9.8. Tunnel clients can share one source IP (NAT,
+# load balancer), so one stale client would get all of them refused.
+PerSourcePenalties no
 
 PasswordAuthentication no
 KbdInteractiveAuthentication no

@@ -75,7 +75,7 @@ but port forwarding:
 - `Yarp.ReverseProxy` 2.3.0 — the reverse proxy engine.
 - `Microsoft.VisualStudio.Azure.Containers.Tools.Targets` 1.23.0 — Docker
   tooling support.
-- `ChurrOS.Ssh`: Alpine 3.19, OpenSSH, `tini`, `postgresql-client`.
+- `ChurrOS.Ssh`: Alpine 3.24, OpenSSH, `tini`, `postgresql-client`.
 - Solution: `src/ChurrOS.TunnelService.slnx` (contains only the
   `ChurrOS.TunnelService` project; `ChurrOS.Ssh` is not a .NET project).
 
